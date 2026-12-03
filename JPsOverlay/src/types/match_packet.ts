@@ -26,8 +26,7 @@ export interface OverwatchMatchData {
 
 export interface ValorantMatchData {
   map_name: string | null;
-  attacker_score: number;
-  defender_score: number;
+  scores: Scores;
 }
 
 export interface RocketLeagueMatchData {

@@ -64,8 +64,10 @@ impl Default for AppState {
       SupportedGame::Valorant,
       MatchPayload::Valorant(ValorantMatchData {
         map_name: None,
-        attacker_score: 0,
-        defender_score: 0,
+        scores: Scores {
+          team_1: 0,
+          team_2: 0,
+        },
       }),
     );
 
@@ -162,12 +164,6 @@ impl StateStore {
     guard.match_data.get(&game).cloned()
   }
 
-  /// Get the active game
-  pub async fn get_active_game(&self) -> Option<SupportedGame> {
-    let guard = self.state.read().await;
-    guard.active_game
-  }
-
   /// Get match data of the active game
   pub async fn get_active_match_payload(&self) -> Option<MatchPayload> {
     let guard = self.state.read().await;
@@ -176,8 +172,9 @@ impl StateStore {
       .and_then(|game| guard.match_data.get(&game).cloned())
   }
 
-  /// Update match data
-  pub async fn update_match_payload(&self, payload: MatchPayload) {
+   // Setter functions
+
+  pub async fn set_match_payload(&self, payload: MatchPayload) {
     let mut guard = self.state.write().await;
 
     // Determine which game type the payload is
@@ -190,13 +187,11 @@ impl StateStore {
     guard.match_data.insert(game, payload);
   }
 
-  // Setter functions
-
   pub async fn set_overlay_mode(&self, mode:OverlayPayload ) {
     self.state.write().await.overlay_mode = Some(mode);
   }
 
-  pub async fn set_team_setup(&self, setup: SetupPayload) {
+  pub async fn set_setup(&self, setup: SetupPayload) {
     self.state.write().await.setup = Some(setup);
   }
 
@@ -208,18 +203,8 @@ impl StateStore {
     self.state.write().await.colours = Some(colours);
   }
 
-  // Returns the entire state
+  /// Returns the entire state
   pub async fn get_snapshot(&self) -> AppState {
     self.state.read().await.clone()
-  }
-
-  pub fn print_data(&self) {
-    let store_handle = self.clone();
-    tokio::spawn(async move {
-      let snapshot = store_handle.get_snapshot().await;
-      println!("--- AppState Initialized ---");
-      println!("{:#?}", snapshot);
-      println!("----------------------------");
-    });
   }
 }

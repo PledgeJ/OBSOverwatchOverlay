@@ -35,8 +35,7 @@ pub struct OverwatchMatchData {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct ValorantMatchData {
   pub map_name: Option<String>,
-  pub attacker_score: u8,
-  pub defender_score: u8,
+  pub scores: Scores,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

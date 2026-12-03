@@ -1,12 +1,11 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import "./App.css";
+import "../App.css";
 
-import { useAppState } from './hooks/useAppState';
+import { useAppState } from '../hooks/useAppState';
 import { invoke } from '@tauri-apps/api/core';
-import { SupportedGame } from "./types";
+import { OverwatchMatchData, SupportedGame } from "../types";
 
-export default function App() {
+export default function ControlPanel() {
   const { appState, refetch } = useAppState();
 
   if (!appState) return <div>Loading broadcast state...</div>;
@@ -22,6 +21,23 @@ export default function App() {
     }
   };
 
+  const addScore = async () => {
+    try {
+      const currentOverwatchData = appState.match_data["OVERWATCH"]
+
+      const newMatchState: OverwatchMatchData = {
+        ...currentOverwatchData,
+        scores: { team_1: currentOverwatchData.scores.team_1 + 1, team_2: 0 },
+      };
+
+      await invoke('update_match_data', {
+        payload: { game: 'overwatch', ...newMatchState }
+      });
+    } catch (err) {
+      console.error('Failed to add score:', err);
+    }
+  }
+
   return (
     <div className="dashboard">
       <h1>Active Game: {appState.active_game ?? 'None'}</h1>
@@ -33,6 +49,9 @@ export default function App() {
       </div>
 
       <pre>{JSON.stringify(activeMatch, null, 2)}</pre>
+
+      <button onClick={() => addScore()}>Incremement OW team1 score</button>
+
     </div>
   );
 }

@@ -12,6 +12,9 @@ pub fn run() {
     let store = StateStore::new();
     let broadcaster = WsBroadcaster::new();
 
+    // Start up WS server
+    broadcaster.start_server(store.clone());
+
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .manage(store)
@@ -20,6 +23,7 @@ pub fn run() {
             commands::set_active_game,
             commands::get_app_state,
             commands::get_active_match,
+            commands::update_match_data,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
