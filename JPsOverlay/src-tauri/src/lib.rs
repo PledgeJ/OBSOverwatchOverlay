@@ -5,16 +5,21 @@ mod ws;
 
 use store::StateStore;
 
+use crate::ws::WsBroadcaster;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let store = StateStore::new();
+    let broadcaster = WsBroadcaster::new();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .manage(store)
+        .manage(broadcaster)
         .invoke_handler(tauri::generate_handler![
             commands::set_active_game,
-            commands::get_active_game,
+            commands::get_app_state,
+            commands::get_active_match,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

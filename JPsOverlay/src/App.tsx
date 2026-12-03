@@ -1,51 +1,38 @@
 import { useState } from "react";
 import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 
-function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+import { useAppState } from './hooks/useAppState';
+import { invoke } from '@tauri-apps/api/core';
+import { SupportedGame } from "./types";
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
+export default function App() {
+  const { appState, refetch } = useAppState();
+
+  if (!appState) return <div>Loading broadcast state...</div>;
+
+  const activeGameKey = appState.active_game;
+  const activeMatch = activeGameKey ? appState.match_data[activeGameKey] : null;
+
+  const handleSwapGame = async (game: SupportedGame) => {
+    try {
+      await invoke('set_active_game', { game });
+    } catch (err) {
+      console.error('Failed to swap game:', err);
+    }
+  };
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+    <div className="dashboard">
+      <h1>Active Game: {appState.active_game ?? 'None'}</h1>
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="game-buttons">
+        <button onClick={() => handleSwapGame('OVERWATCH')}>Overwatch</button>
+        <button onClick={() => handleSwapGame('VALORANT')}>Valorant</button>
+        <button onClick={() => handleSwapGame('ROCKET_LEAGUE')}>Rocket League</button>
       </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
 
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
+      <pre>{JSON.stringify(activeMatch, null, 2)}</pre>
+    </div>
   );
 }
-
-export default App;
