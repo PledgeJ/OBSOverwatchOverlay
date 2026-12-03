@@ -17,7 +17,10 @@ Screens:
     - Preferred hero, name, information, MVP
 
 - Music widget
-- Ability to flip camera
+- Ability to flip caster camera
+
+- Cool wipe transition for the screens
+- Make the in game overlays transition in when the scene changes to ingame
 
 Team Setup
 ```

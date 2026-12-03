@@ -24,7 +24,14 @@ pub struct Modifier {
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
-pub struct TriggerPayload {
+pub struct PopUp {
+  pub show: bool,
+  pub message: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct OverlayPayload {
   pub mode: OverlayMode,
   pub modifier: Modifier,
+  pub pop_up: PopUp,
 }

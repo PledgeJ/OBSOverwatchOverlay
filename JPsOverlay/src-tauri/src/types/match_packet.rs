@@ -2,18 +2,25 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 pub struct Scores {
-  pub team1: String,
-  pub team2: String,
+  pub team_1: u8,
+  pub team_2: u8,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 pub struct MatchMap {
-  pub map: String,
-  pub team_1_ban: String,
-  pub team_2_ban: String,
-  pub winner: u8,
+  pub map: Option<String>,
+  pub team_1_ban: Option<String>,
+  pub team_2_ban: Option<String>,
+  pub winner: Option<u8>,
 }
 
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct RocketLeagueInGame {
+  pub team_1_score: u8,
+  pub team_2_score: u8,
+  pub time_remaining_secs: u16,
+  // Add Boost meters
+}
 
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -27,17 +34,16 @@ pub struct OverwatchMatchData {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct ValorantMatchData {
-  pub map_name: String,
+  pub map_name: Option<String>,
   pub attacker_score: u8,
   pub defender_score: u8,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct RocketLeagueMatchData {
-  pub arena: String,
-  pub blue_score: u8,
-  pub orange_score: u8,
-  pub time_remaining_secs: u16,
+  pub ft: u8,
+  pub scores: Scores,
+  pub in_game: RocketLeagueInGame,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

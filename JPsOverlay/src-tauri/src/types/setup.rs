@@ -9,13 +9,13 @@ pub struct RosterPlayer {
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 pub struct Team {
   pub name: String,
-  pub logo: String,
+  pub logo: Option<String>,
   pub roster: Vec<RosterPlayer>
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct SetupPayload {
-  team_1: Team,
-  team_2: Team,
-  title: String,
+  pub team_1: Team,
+  pub team_2: Team,
+  pub title: String,
 }

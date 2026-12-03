@@ -3,8 +3,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum CameraType {
-  img,
-  vdo,
+  Img,
+  Vdo,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
