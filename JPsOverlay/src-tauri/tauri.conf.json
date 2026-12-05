@@ -10,6 +10,7 @@
     "frontendDist": "../dist"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "title": "JPs Overlay",
@@ -20,7 +21,14 @@
       }
     ],
     "security": {
-      "csp": null
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "C:\\Users\\**",
+          "$DOWNLOAD/**"
+        ]
+      }
     }
   },
   "bundle": {

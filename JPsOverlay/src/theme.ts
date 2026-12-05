@@ -1,6 +1,5 @@
 import { createTheme } from '@mui/material'
 import './colours.css'
-import { TrayIconEvent } from '@tauri-apps/api/tray';
 
 declare module '@mui/material/Button' {
   interface ButtonPropsVariantOverrides {
@@ -26,7 +25,7 @@ export const theme = createTheme({
           height: 40,
           fontWeight: 600,
           '&.Mui-disabled': {
-            color: 'rgba(255, 255, 255, 0.5)',
+            color: 'rgba(255, 255, 255, 0.25)',
             cursor: 'not-allowed',
           }
         },
@@ -93,23 +92,24 @@ export const theme = createTheme({
 
     MuiInputLabel: {
       styleOverrides: {
-        root: { color: 'white', '&.Mui-focused': { color: 'white' } },
+        root: { color: 'white', '&.Mui-focused': { color: 'var(--colour-text-main)' } },
       },
     },
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          color: 'white',
-          '& .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
-          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
-          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
+          color: 'var(--colour-text-main)',
+          '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--colour-text-main)' },
+          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--colour-text-main)' },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--colour-text-main)' },
         },
       },
     },
     MuiSelect: {
       styleOverrides: {
-        icon: { color: 'white' },
+        icon: { color: 'var(--colour-text-main)' },
       },
     },
+
   },
 })

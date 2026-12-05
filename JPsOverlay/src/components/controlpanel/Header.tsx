@@ -1,16 +1,18 @@
 import { Box, Button, FormControl, MenuItem, Select, Typography } from '@mui/material';
 import React from 'react';
-import { SupportedGame } from '../../types';
+import { OverlayMode, SupportedGame } from '../../types';
 
 import { invoke } from '@tauri-apps/api/core';
 import { getVersion } from '@tauri-apps/api/app';
 
 interface HeaderProps {
   active_game: SupportedGame | null;
+  handleSwapScene: (newMode: OverlayMode) => void;
 }
 
 export function Header({
   active_game,
+  handleSwapScene,
 }: HeaderProps): React.JSX.Element {
 
   const [version, setVersion] = React.useState('');
@@ -21,6 +23,8 @@ export function Header({
 
   const handleSwapGame = async (game: SupportedGame) => {
     if (!game) return;
+
+    handleSwapScene("starting_soon");
 
     try {
       await invoke('set_active_game', { game });

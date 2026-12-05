@@ -1,16 +1,9 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum CameraType {
-  Img,
-  Vdo,
-}
-
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct CameraSource {
-  pub camera_type: CameraType,
   pub camera_source_url: String,
+  pub camera_image_url: String,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

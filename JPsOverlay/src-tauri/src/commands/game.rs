@@ -26,7 +26,7 @@ pub async fn set_active_game(
 }
 
 #[tauri::command]
-pub async fn update_match_data(
+pub async fn set_match_data(
   payload: MatchPayload,
   store: State<'_, StateStore>,
   broadcaster: State<'_, WsBroadcaster>,

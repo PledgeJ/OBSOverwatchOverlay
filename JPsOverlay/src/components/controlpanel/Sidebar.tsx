@@ -1,12 +1,12 @@
 import React from 'react';
-import { SupportedGame } from '../../types';
 import { Box, Button, Typography } from '@mui/material';
 
 import { FaGithub } from "react-icons/fa";
+import { MenuTab } from '../../types/menu_tab';
 
 interface SidebarProps {
-  page: number;
-  setPage: React.Dispatch<React.SetStateAction<number>>;
+  page: MenuTab;
+  setPage: React.Dispatch<React.SetStateAction<MenuTab>>;
 }
 
 export function Sidebar({
@@ -14,7 +14,7 @@ export function Sidebar({
   setPage,
 }: SidebarProps): React.JSX.Element {
 
-  const handleSetPage = (newPage: number) => {
+  const handleSetPage = (newPage: MenuTab) => {
     if (newPage == page) return;
     setPage(newPage)
   }
@@ -22,12 +22,11 @@ export function Sidebar({
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', m: 0.7}}>
       <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5 }}>
-        <Button variant='nav' color={page == 0 ? 'active' : undefined} onClick={() => handleSetPage(0)}>Setup</Button>
-        <Button variant='nav' color={page == 1 ? 'active' : undefined} onClick={() => handleSetPage(1)}>Match</Button>
-        <Button variant='nav' color={page == 2 ? 'active' : undefined} onClick={() => handleSetPage(2)}>Rosters</Button>
-        <Button variant='nav' color={page == 3 ? 'active' : undefined} onClick={() => handleSetPage(3)}>Colours</Button>
-        <Button variant='nav' color={page == 4 ? 'active' : undefined} onClick={() => handleSetPage(4)}>Control</Button>
-        <Button variant='nav' color={page == 5 ? 'active' : undefined} onClick={() => handleSetPage(5)}>Casters</Button>
+        <Button variant='nav' color={page =="SETUP" ? 'active' : undefined} onClick={() => handleSetPage("SETUP")}>Setup</Button>
+        <Button variant='nav' color={page == "MATCH" ? 'active' : undefined} onClick={() => handleSetPage("MATCH")}>Match</Button>
+        <Button variant='nav' color={page == "CONTROL" ? 'active' : undefined} onClick={() => handleSetPage("CONTROL")}>Control</Button>
+        <Button variant='nav' color={page == "ROSTERS" ? 'active' : undefined} onClick={() => handleSetPage("ROSTERS")}>Rosters</Button>
+        <Button variant='nav' color={page == "CASTERS" ? 'active' : undefined} onClick={() => handleSetPage("CASTERS")}>Casters</Button>
       </Box>
 
       <Box 

@@ -4,9 +4,13 @@ import { Footer } from "../components/controlpanel/Footer";
 import { Header } from "../components/controlpanel/Header";
 import { Sidebar } from '../components/controlpanel/Sidebar';
 import { useState } from 'react';
+import { OverlayMode, OverlayPayload } from '../types';
+import { invoke } from '@tauri-apps/api/core';
+import { MenuTab } from '../types/menu_tab';
+import { Casters } from '../components/controlpanel/tabs/caster/Casters';
 
 export default function ControlPanel() {
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState<MenuTab>("SETUP");
   const { appState } = useAppState();
 
   if (!appState) return <div>Loading broadcast state...</div>;
@@ -23,7 +27,7 @@ export default function ControlPanel() {
   //       scores: { team_1: currentOverwatchData.scores.team_1 + 1, team_2: 0 },
   //     };
 
-  //     await invoke('update_match_data', {
+  //     await invoke('set_match_data', {
   //       payload: { game: 'overwatch', ...newMatchState }
   //     });
   //   } catch (err) {
@@ -31,22 +35,20 @@ export default function ControlPanel() {
   //   }
   // }
 
-  // return (
-  //   <div className="dashboard">
-  //     <h1>Active Game: {appState.active_game ?? 'None'}</h1>
+  const handleSwapScene = async (newMode: OverlayMode) => {
+    if (!appState.overlay_mode) return;
 
-  //     <div className="game-buttons">
-  //       <button onClick={() => handleSwapGame('OVERWATCH')}>Overwatch</button>
-  //       <button onClick={() => handleSwapGame('VALORANT')}>Valorant</button>
-  //       <button onClick={() => handleSwapGame('ROCKET_LEAGUE')}>Rocket League</button>
-  //     </div>
+    try {
+      const newOverlayPayload: OverlayPayload = {
+        ...appState.overlay_mode,
+        mode: newMode
+      };
 
-  //     <pre>{JSON.stringify(activeMatch, null, 2)}</pre>
-
-  //     <button onClick={() => addScore()}>Incremement OW team1 score</button>
-
-  //   </div>
-  // );
+      await invoke('set_overlay_mode', { payload: newOverlayPayload });
+    } catch (err) {
+      console.error('Failed to swap scene:', err);
+    }
+  };
 
   if (!appState) {
     return (
@@ -56,6 +58,21 @@ export default function ControlPanel() {
         <Typography sx={{fontSize: 20, backgroundColor: 'var(--colour-bg)', p: 2, borderRadius: 3 }}>LOADING...</Typography>
       </Box>
     )
+  }
+
+  const renderMainPage = () => {
+    switch (page) {
+      case "SETUP":
+        return <></>
+      case "MATCH":
+        return <></>
+      case "CONTROL":
+        return <></>
+      case "ROSTERS":
+        return <></>
+      case "CASTERS":
+        return <Casters casterData={appState.casters}/>
+    }
   }
 
   return (
@@ -73,12 +90,12 @@ export default function ControlPanel() {
 
       {/* HEADER */}
       <Box sx={{ width: '100%', height: '100%', gridArea: 'header', bgcolor: 'var(--colour-bg)' }}>
-        <Header active_game={activeGame}/>
+        <Header active_game={activeGame} handleSwapScene={handleSwapScene}/>
       </Box>
 
       {/* MAIN */}
-      <Box sx={{ width: '100%', height: '100%', gridArea: 'main', bgcolor: 'var(--colour-bg)' }}>
-        
+      <Box sx={{ width: '100%', height: '100%', gridArea: 'main', bgcolor: 'var(--colour-bg)', overflowY: 'scroll' }}>
+        {renderMainPage()}
       </Box>
 
       {/* SIDEBAR */}
@@ -88,7 +105,7 @@ export default function ControlPanel() {
 
       {/* FOOTER */}
       <Box sx={{ width: '100%', height: '100%', gridArea: 'footer', bgcolor: 'var(--colour-bg)' }}>
-        <Footer overlayPayload={appState.overlay_mode} />
+        <Footer overlayPayload={appState.overlay_mode} active_game={activeGame} handleSwapScene={handleSwapScene}/>
       </Box>
 
     </Box>

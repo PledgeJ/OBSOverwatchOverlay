@@ -1,32 +1,21 @@
 import { Box, Button, Typography } from '@mui/material';
 import React from 'react';
-import { OverlayMode, OverlayPayload } from '../../types';
+import { OverlayMode, OverlayPayload, SupportedGame } from '../../types';
 
 import { invoke } from '@tauri-apps/api/core';
 
 interface FooterProps {
   overlayPayload: OverlayPayload | null;
+  active_game: SupportedGame | null;
+  handleSwapScene: (newMode: OverlayMode) => void;
 }
 
 export function Footer({
   overlayPayload,
+  active_game,
+  handleSwapScene,
 }: FooterProps): React.JSX.Element {
   const mode = overlayPayload?.mode
-
-  const handleSwapScene = async (newMode: OverlayMode) => {
-    if (!overlayPayload) return;
-
-    try {
-      const newOverlayPayload: OverlayPayload = {
-        ...overlayPayload,
-        mode: newMode
-      };
-
-      await invoke('set_overlay_mode', { payload: newOverlayPayload });
-    } catch (err) {
-      console.error('Failed to swap scene:', err);
-    }
-  };
 
   return (
     <Box sx={{ height: '100%', display: 'flex', alignItems: 'center', ml: 3, gap: 1 }}>
@@ -55,11 +44,13 @@ export function Footer({
       <Button 
         variant="scene" color={ mode=='bans' ? 'live' : undefined } 
         onClick={() => handleSwapScene("bans")}
+        disabled={[null, "ROCKET_LEAGUE"].includes(active_game)}
       > BANS </Button>
 
       <Button 
         variant="scene" color={ mode=='map_pool' ? 'live' : undefined } 
         onClick={() => handleSwapScene("map_pool")}
+        disabled={[null, "ROCKET_LEAGUE"].includes(active_game)}
       > MAP POOL </Button>
 
       <Button 

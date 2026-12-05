@@ -1,8 +1,6 @@
-export type CameraType = 'img' | 'vdo';
-
 export interface CameraSource {
-  camera_type: CameraType;
   camera_source_url: string;
+  camera_image_url: string;
 }
 
 export interface Caster {
