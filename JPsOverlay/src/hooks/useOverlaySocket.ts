@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { WSPacket } from '../types';
 
-const wsUrl: string = 'ws://127.0.0.1:8080';
+const wsUrl: string = 'ws://127.0.0.1:8080/ws';
 
 export function useOverlaySocket(onPacket: (packet: WSPacket) => void) {
   const [isConnected, setIsConnected] = useState(false);

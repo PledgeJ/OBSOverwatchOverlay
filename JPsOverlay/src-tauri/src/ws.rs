@@ -9,6 +9,20 @@ use tokio::sync::broadcast;
 use crate::types::WSPacket;
 use crate::store::StateStore;
 
+#[cfg(not(debug_assertions))]
+use axum_embed::ServeEmbed;
+
+#[cfg(not(debug_assertions))]
+use rust_embed::RustEmbed;
+
+#[cfg(debug_assertions)]
+use tower_http::services::ServeDir;
+
+#[cfg(not(debug_assertions))]
+#[derive(RustEmbed, Clone)]
+#[folder = "../dist"]
+pub struct Assets;
+
 #[derive(Clone)]
 pub struct WsAppState {
     pub broadcaster: WsBroadcaster,
@@ -41,18 +55,23 @@ impl WsBroadcaster {
       store,
     };
 
-    // Use Tauri's async runtime spawner instead of tokio::spawn
     tauri::async_runtime::spawn(async move {
       let app = Router::new()
-        .route("/ws", get(ws_handler))
-        .route("/", get(ws_handler))
-        .with_state(state);
+        .route("/ws", get(ws_handler));
+
+      #[cfg(not(debug_assertions))]
+      let serve_assets = ServeEmbed::<Assets>::with_index("index.html");
+
+      #[cfg(debug_assertions)]
+      let app = app.fallback_service(ServeDir::new("../dist"));
+
+      let app = app.with_state(state);
 
       let listener = tokio::net::TcpListener::bind("127.0.0.1:8080")
         .await
         .expect("Failed to bind WS server port 8080");
 
-      println!("[WS Server] Listening on ws://127.0.0.1:8080");
+      println!("[Server] Listening on http://127.0.0.1:8080");
       axum::serve(listener, app).await.unwrap();
     });
   }
