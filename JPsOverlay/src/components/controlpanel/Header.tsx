@@ -1,17 +1,17 @@
-import { Box, Button, FormControl, InputLabel, MenuItem, Select, Typography } from '@mui/material';
+import { Box, Button, FormControl, MenuItem, Select, Typography } from '@mui/material';
 import React from 'react';
 import { SupportedGame } from '../../types';
 
 import { invoke } from '@tauri-apps/api/core';
 import { getVersion } from '@tauri-apps/api/app';
 
-interface FooterProps {
+interface HeaderProps {
   active_game: SupportedGame | null;
 }
 
 export function Header({
   active_game,
-}: FooterProps): React.JSX.Element {
+}: HeaderProps): React.JSX.Element {
 
   const [version, setVersion] = React.useState('');
 
@@ -30,7 +30,7 @@ export function Header({
   };
 
   return (
-    <Box sx={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', ml: 2, mr: 1.5, gap: 1 }}>
+    <Box sx={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', ml: 2, mr: 0.7, gap: 1 }}>
       <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
         <Typography sx={{ fontSize: 27, color: 'var(--colour-text-main)', mr: 1 }}>JPs Overlay</Typography>
         <Typography sx={{ fontSize: 12, color: 'var(--colour-text-mute)', mr: 2, mb: 0.5 }}>v{version}</Typography>
@@ -50,7 +50,6 @@ export function Header({
             >
               <MenuItem value={"OVERWATCH"}>Overwatch</MenuItem>
               <MenuItem value={"ROCKET_LEAGUE"}>Rocket League</MenuItem>
-              <MenuItem value={"VALORANT"}>Valorant</MenuItem>
             </Select>
           </FormControl>
         </Box>

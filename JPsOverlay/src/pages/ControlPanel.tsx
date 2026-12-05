@@ -1,36 +1,35 @@
-import { useState } from "react";
-
 import { useAppState } from '../hooks/useAppState';
-import { invoke } from '@tauri-apps/api/core';
-import { OverwatchMatchData, SupportedGame } from "../types";
 import { Box, Typography } from "@mui/material";
 import { Footer } from "../components/controlpanel/Footer";
 import { Header } from "../components/controlpanel/Header";
+import { Sidebar } from '../components/controlpanel/Sidebar';
+import { useState } from 'react';
 
 export default function ControlPanel() {
-  const { appState, refetch } = useAppState();
+  const [page, setPage] = useState(0);
+  const { appState } = useAppState();
 
   if (!appState) return <div>Loading broadcast state...</div>;
 
   const activeGame = appState.active_game;
   // const activeMatch = activeGame ? appState.match_data[activeGame] : null;
 
-  const addScore = async () => {
-    try {
-      const currentOverwatchData = appState.match_data["OVERWATCH"]
+  // const addScore = async () => {
+  //   try {
+  //     const currentOverwatchData = appState.match_data["OVERWATCH"]
 
-      const newMatchState: OverwatchMatchData = {
-        ...currentOverwatchData,
-        scores: { team_1: currentOverwatchData.scores.team_1 + 1, team_2: 0 },
-      };
+  //     const newMatchState: OverwatchMatchData = {
+  //       ...currentOverwatchData,
+  //       scores: { team_1: currentOverwatchData.scores.team_1 + 1, team_2: 0 },
+  //     };
 
-      await invoke('update_match_data', {
-        payload: { game: 'overwatch', ...newMatchState }
-      });
-    } catch (err) {
-      console.error('Failed to add score:', err);
-    }
-  }
+  //     await invoke('update_match_data', {
+  //       payload: { game: 'overwatch', ...newMatchState }
+  //     });
+  //   } catch (err) {
+  //     console.error('Failed to add score:', err);
+  //   }
+  // }
 
   // return (
   //   <div className="dashboard">
@@ -84,7 +83,7 @@ export default function ControlPanel() {
 
       {/* SIDEBAR */}
       <Box sx={{ width: '100%', height: '100%', gridArea: 'sidebar', bgcolor: 'var(--colour-bg)' }}>
-        
+        <Sidebar page={page} setPage={setPage} />
       </Box>
 
       {/* FOOTER */}

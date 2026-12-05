@@ -59,18 +59,6 @@ impl Default for AppState {
       }),
     );
 
-    // Valorant
-    match_data.insert(
-      SupportedGame::Valorant,
-      MatchPayload::Valorant(ValorantMatchData {
-        map_name: None,
-        scores: Scores {
-          team_1: 0,
-          team_2: 0,
-        },
-      }),
-    );
-
     Self {
       active_game: Some(SupportedGame::Overwatch),
 

@@ -13,8 +13,10 @@
     "windows": [
       {
         "title": "JPs Overlay",
-        "width": 800,
-        "height": 600
+        "width": 1150,
+        "height": 750,
+        "minWidth": 1150,
+        "minHeight": 750
       }
     ],
     "security": {

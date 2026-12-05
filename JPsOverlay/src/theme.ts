@@ -1,12 +1,15 @@
 import { createTheme } from '@mui/material'
 import './colours.css'
+import { TrayIconEvent } from '@tauri-apps/api/tray';
 
 declare module '@mui/material/Button' {
   interface ButtonPropsVariantOverrides {
     scene: true;
+    nav: true;
   }
   interface ButtonPropsColorOverrides {
     live: true;
+    active: true;
   }
 }
 
@@ -49,6 +52,42 @@ export const theme = createTheme({
             '&:hover': { backgroundColor: '#d44444' },
           },
         },
+
+        {
+          props: { variant: 'nav' },
+          style: {
+            width: '100%',
+            height: 44,
+            justifyContent: 'flex-start',
+            gap: 2,
+            paddingInline: 12,
+            borderRadius: 6,
+            color: 'var(--colour-text-mute)',
+            fontSize: 14,
+            fontWeight: 500,
+
+            '& .MuiButton-startIcon': { margin: 0, color: 'inherit' },
+
+            '&:hover': {
+              backgroundColor: '#1A1F2B',
+              color: '#E6E8EE',
+            },
+            '&.Mui-focusVisible': {
+              outline: '2px solid #4F7CFF',
+              outlineOffset: -2,
+            },
+          },
+        },
+        {
+          props: { variant: 'nav', color: 'active' },
+          style: { 
+            color: 'var(--colour-text-main)',
+            backgroundColor: 'var(--colour-active-blue)', 
+            borderColor: 'var(--colour-active-blue)',
+            '&:hover': { backgroundColor: '#2c3a63' },
+          },
+        },
+
       ],
     },
 
