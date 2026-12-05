@@ -1,0 +1,20 @@
+:root {
+  --colour-bg: #0F1117;
+  --colour-card: #171A23;
+  --colour-bar-bg: #12151D;
+  --colour-button: #222735;
+  --colour-input: #05070B;
+
+  --colour-text-main: #E6E8EE;
+  --colour-text-mute: #9AA3B5;
+
+  --colour-border-line: #262B38;
+  --colour-border-input: #2B3140;
+
+  --colour-conn-green: #3DDC97;
+  --colour-live-red: #C23B3B;
+  --colour-primary-blue: #4F7CFF;
+  --colour-active-blue: #1F2A48;
+
+  --colour-github: #2b3137;
+}

@@ -1,7 +1,8 @@
-import React, { useCallback } from 'react';
-import { useState, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useOverlaySocket } from '../hooks/useOverlaySocket';
 import { AppState, MatchPayload, SupportedGame, WSPacket } from '../types';
+
+import { Box, Typography } from '@mui/material';
 
 export default function Overlay() {
   const [state, setState] = useState<AppState>({
@@ -48,18 +49,24 @@ export default function Overlay() {
 
   if (!isConnected) {
     return (
-      <h1>DISCONNECTED</h1>
+      <Box sx={{
+        width: '100vw', height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center'
+      }}>
+        <Typography sx={{fontSize: 20, backgroundColor: 'var(--colour-bg)', p: 2, borderRadius: 3 }}>OVERLAY DISCONNECTED</Typography>
+      </Box>
     )
   }
 
   return (
     <>
-      <pre>{JSON.stringify(state.active_game, null, 2)}</pre>
-      <pre>{JSON.stringify(state.match_data, null, 2)}</pre>
-      <pre>{JSON.stringify(state.overlay_mode, null, 2)}</pre>
-      <pre>{JSON.stringify(state.setup, null, 2)}</pre>
-      <pre>{JSON.stringify(state.colours, null, 2)}</pre>
-      <pre>{JSON.stringify(state.casters, null, 2)}</pre>
+      <Box sx={{ color: '#36454F' }}>
+        <pre>{JSON.stringify(state.active_game, null, 2)}</pre>
+        <pre>{JSON.stringify(state.match_data, null, 2)}</pre>
+        <pre>{JSON.stringify(state.overlay_mode, null, 2)}</pre>
+        <pre>{JSON.stringify(state.setup, null, 2)}</pre>
+        <pre>{JSON.stringify(state.colours, null, 2)}</pre>
+        <pre>{JSON.stringify(state.casters, null, 2)}</pre>
+      </Box>
     </>
   );
 }
