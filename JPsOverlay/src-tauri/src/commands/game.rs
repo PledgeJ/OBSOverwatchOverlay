@@ -32,7 +32,7 @@ pub async fn update_match_data(
   broadcaster: State<'_, WsBroadcaster>,
   app_handle: AppHandle,
 ) -> Result<(), String> {
-  store.set_match_payload(payload.clone()).await;
+  store.set_match_data(payload.clone()).await;
 
   let packet = WSPacket::MatchPacket(payload);
   broadcaster.send(packet.clone());

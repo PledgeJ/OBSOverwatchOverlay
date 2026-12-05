@@ -6,8 +6,12 @@ pub enum OverlayMode {
   StartingSoon,
   MapScreen,
   InGame,
-  Intermission,
-  Ended,
+  CasterCamera,
+  Bans,
+  MapPool,
+  Roster,
+  Winner,
+  Player,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

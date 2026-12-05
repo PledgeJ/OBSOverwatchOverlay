@@ -174,7 +174,7 @@ impl StateStore {
 
    // Setter functions
 
-  pub async fn set_match_payload(&self, payload: MatchPayload) {
+  pub async fn set_match_data(&self, payload: MatchPayload) {
     let mut guard = self.state.write().await;
 
     // Determine which game type the payload is

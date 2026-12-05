@@ -2,8 +2,12 @@ export type OverlayMode =
   | 'starting_soon'
   | 'map_screen'
   | 'in_game'
-  | 'intermission'
-  | 'ended';
+  | 'caster_camera'
+  | 'bans'
+  | 'map_pool'
+  | 'roster'
+  | 'winner'
+  | 'player' // Not in scene list
 
 export interface ListenIn {
   team_1: boolean;

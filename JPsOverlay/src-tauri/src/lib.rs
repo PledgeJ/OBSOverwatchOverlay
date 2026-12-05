@@ -24,6 +24,7 @@ pub fn run() {
             commands::get_app_state,
             commands::get_active_match,
             commands::update_match_data,
+            commands::set_overlay_mode,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
