@@ -8,6 +8,6 @@ pub enum SupportedGame {
   Valorant,
   CounterStrike2,
   MarvelRivals,
-  Seige,
+  Siege,
   LeagueOfLegends,
 }

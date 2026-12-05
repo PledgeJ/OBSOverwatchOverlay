@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { useOverlaySocket } from '../hooks/useOverlaySocket';
 import { AppState, MatchPayload, SupportedGame, WSPacket } from '../types';
 

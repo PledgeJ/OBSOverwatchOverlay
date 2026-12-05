@@ -5,22 +5,15 @@ import { invoke } from '@tauri-apps/api/core';
 import { OverwatchMatchData, SupportedGame } from "../types";
 import { Box, Typography } from "@mui/material";
 import { Footer } from "../components/controlpanel/Footer";
+import { Header } from "../components/controlpanel/Header";
 
 export default function ControlPanel() {
   const { appState, refetch } = useAppState();
 
   if (!appState) return <div>Loading broadcast state...</div>;
 
-  const activeGameKey = appState.active_game;
-  const activeMatch = activeGameKey ? appState.match_data[activeGameKey] : null;
-
-  const handleSwapGame = async (game: SupportedGame) => {
-    try {
-      await invoke('set_active_game', { game });
-    } catch (err) {
-      console.error('Failed to swap game:', err);
-    }
-  };
+  const activeGame = appState.active_game;
+  // const activeMatch = activeGame ? appState.match_data[activeGame] : null;
 
   const addScore = async () => {
     try {
@@ -81,7 +74,7 @@ export default function ControlPanel() {
 
       {/* HEADER */}
       <Box sx={{ width: '100%', height: '100%', gridArea: 'header', bgcolor: 'var(--colour-bg)' }}>
-        
+        <Header active_game={activeGame}/>
       </Box>
 
       {/* MAIN */}

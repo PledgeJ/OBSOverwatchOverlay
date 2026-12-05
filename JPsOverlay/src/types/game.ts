@@ -5,6 +5,6 @@ export type SupportedGame =
   | 'VALORANT'
   | 'COUNTER_STRIKE_2'
   | 'MARVEL_RIVALS'
-  | 'SEIGE'
+  | 'SIEGE'
   | 'LEAGUE_OF_LEGENDS';
   

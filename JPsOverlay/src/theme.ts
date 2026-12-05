@@ -15,12 +15,17 @@ export const theme = createTheme({
     fontFamily: "'Outfit', sans-serif",
   },
   components: {
+
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: {
           height: 40,
           fontWeight: 600,
+          '&.Mui-disabled': {
+            color: 'rgba(255, 255, 255, 0.5)',
+            cursor: 'not-allowed',
+          }
         },
       },
       variants: [
@@ -45,6 +50,27 @@ export const theme = createTheme({
           },
         },
       ],
+    },
+
+    MuiInputLabel: {
+      styleOverrides: {
+        root: { color: 'white', '&.Mui-focused': { color: 'white' } },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          color: 'white',
+          '& .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
+          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'white' },
+        },
+      },
+    },
+    MuiSelect: {
+      styleOverrides: {
+        icon: { color: 'white' },
+      },
     },
   },
 })
